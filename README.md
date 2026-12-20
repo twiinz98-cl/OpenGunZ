@@ -1,84 +1,95 @@
-# Open GunZ Source
-This is the Open GunZ (GunZ The Duel game) source repo. It was forked from the Refined GunZ source (https://github.com/Asunaya/RefinedGunz) and updated by the International GunZ (http://igunz.net) private server developers.
+# Código fuente de Open GunZ
 
-# Building the source for the first time
+Este es el repositorio del código fuente de Open GunZ (juego *GunZ: The Duel*). Fue bifurcado (*forked*) desde el código fuente de Refined GunZ ([https://github.com/Asunaya/RefinedGunz](https://github.com/Asunaya/RefinedGunz)) y actualizado por los desarrolladores del servidor privado International GunZ ([http://igunz.net](http://igunz.net)).
+
+# Compilar el código fuente por primera vez
 
 ## Windows:
-Requisites:
 
-* GCC x64 Windows: http://tdm-gcc.tdragon.net/download
-* CMake 3.7 or later: Download the latest release from https://cmake.org/download/ under "Binary distributions." In the installer, select "Add CMake to the system PATH for all users". [Picture here](https://i.imgur.com/rQHLXX8.png).
+Requisitos:
 
-* Install Visual Studio 2022 Community edition (https://visualstudio.microsoft.com/downloads/)
+* GCC x64 Windows: [http://tdm-gcc.tdragon.net/download](http://tdm-gcc.tdragon.net/download)
+* CMake 3.7 o superior: Descarga la última versión desde [https://cmake.org/download/](https://cmake.org/download/) en "Binary distributions". En el instalador, selecciona "Add CMake to the system PATH for all users" (*Agregar CMake al PATH del sistema para todos los usuarios*). [Imagen aquí](https://i.imgur.com/rQHLXX8.png).
+* Instala Visual Studio 2022 Community edition (https://visualstudio.microsoft.com/downloads/)
+* En el instalador, selecciona **Desarrollo para el escritorio con C++** (*Desktop development with C++*).
+* En los detalles de instalación a la derecha, selecciona la opción: *C++ MFC for latest v142 build tools (x86 & x64)*.
+* Selecciona *Componentes individuales* (*Individual components*) en la barra superior y busca *C++ Windows XP Support for VS 2017 (v141) tools [Depreciated]*.
+* OPENSSL: Descarga e instala en `C:\OpenSSL-Win32` desde [aquí](https://mega.nz/#!jLQWAQBJ!nT3v1FDHO80ikOmzsBZrImUpyh5ozE9mYnxdGXDDKWA).
+* Cuando pregunte a dónde copiar las DLL de OpenSSL (*copy OpenSSL DLLs to*), elige "The Windows system directory" (*El directorio del sistema de Windows*).
+* Luego descarga los archivos de OpenSSL para vs2017 desde [aquí](https://mega.nz/#!HfwCkIJa!UYvC9Sv2S24PFwHYEzWfrHevISTf1AmD9LuEMI8Yhco).
+* Borra todo lo que haya en `C:\OpenSSL-Win32` y reemplázalo con los archivos de vs2017.
 
-  - In the installer, select the `Desktop development with C++`
 
-  - Under Installation details on the right, select the following option: C++ MFC for latest v142 build tools (x86 & x64)
+* Descarga Zlib: Desde [aquí](https://mega.nz/#!LepTgbTT!AHdYH0Kil1jxaINwhbm5uh7VtjKtcx6vMz6WZVHpCOU) y extráelo en tu sistema en `C:\Program Files (x86)\zlib`.
 
-  - Select Individual components on the top bar and search for C++ Windows XP Support for VS 2017 (v141) tools [Depreciated]
+Para compilar, ejecuta `build-win32-VS2019.bat` en la carpeta del código fuente. Espera hasta que diga *"Build succeeded"*, posiblemente con algunas advertencias (*warnings*) en amarillo.
+Los archivos compilados se encontrarán en `ogz-source\build\win32` y `ogz-source\install`.
 
+### Opcional: Quitar la advertencia MSB8051 durante la compilación
 
-* OPENSSL: Download and install in `C:\OpenSSL-Win32` from [here](https://mega.nz/#!jLQWAQBJ!nT3v1FDHO80ikOmzsBZrImUpyh5ozE9mYnxdGXDDKWA)
-  - For "copy OpenSSL DLLs to" prompt, choose "The Windows system directory".
-  - Next download vs2017 OpenSSL files from [here](https://mega.nz/#!HfwCkIJa!UYvC9Sv2S24PFwHYEzWfrHevISTf1AmD9LuEMI8Yhco)
-  - Delete everything in `C:\OpenSSL-Win32` and replace it with the vs2017 files.
-* Zlib Download: From [here](https://mega.nz/#!LepTgbTT!AHdYH0Kil1jxaINwhbm5uh7VtjKtcx6vMz6WZVHpCOU) and extract that on your system `C:\Program Files (x86)\zlib`.
+Advertencia MSB8051: *Support for targeting Windows XP is deprecated and will not be present in future releases of Visual Studio.*
 
-To build, run `build-win32-VS2019.bat` in source folder. Wait until it says "Build succeeded" with possibly some warnings in yellow.
-The built files can be found in `ogz-source\build\win32` and `ogz-source\install`.
+Para desactivar la advertencia, abre:
 
-### Optional: Removing warning MSB8051 during build process
-Warning MSB8051: Support for targeting Windows XP is deprecated and will not be present
-in future releases of Visual Studio.
-
-To disable the warning open  
 `C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\IDE\VC\VCTargets\Platforms\Win32\PlatformToolsets\v141_xp\Toolset.targets`
 
-Replace:  `<VCMessage Code="MSB8051" Type="Warning" Condition="'$(XPDeprecationWarning)' != 'false'" />`  
-With:     `<VCMessage Code="MSB8051" Type="Warning" Condition="'$(XPDeprecationWarning)' == 'false'" />`  
+Reemplaza:  `<VCMessage Code="MSB8051" Condition="'$(XPDeprecationWarning)' != 'false'" Type="Warning"/>`
+
+Por:        `<VCMessage Code="MSB8051" Condition="'$(XPDeprecationWarning)' == 'false'" Type="Warning"/>`
 
 ## Linux:
-Requisites:
 
-* Install the following packages: 
-    - sudo apt install cmake
-    - sudo apt install zlib1g-dev
-    - sudo apt install build-essential checkinstall zlib1g-dev -y
-    - sudo apt-get install -y libsodium-dev
-    - apt-get install libssl-dev
-    - sudo apt-get install libsqlite3-dev
-    - sudo apt-get install libasio-dev
-    - sudo apt-get install libcurl4-openssl-dev
-    - sudo apt-get install libsystemd-dev
+Requisitos:
 
-To build, run `build-linux.sh` in source folder.
+* Instala los siguientes paquetes:
+* `sudo apt install cmake`
+* `sudo apt install zlib1g-dev`
+* `sudo apt install build-essential checkinstall zlib1g-dev -y`
+* `sudo apt-get install -y libsodium-dev`
+* `sudo apt-get install libssl-dev`
+* `sudo apt-get install libsqlite3-dev`
+* `sudo apt-get install libasio-dev`
+* `sudo apt-get install libcurl4-openssl-dev`
+* `sudo apt-get install libsystemd-dev`
 
-If you are using Windows Subsystem for Linux, and the source is somwhere in `/mnt/c`, during compilation you might get messages saying that some packages are missing. But, if everything is set correctly it should still compile fine. To avoid these messages all together, compile from somwhere in the Windows Subsystem for Linux for example: `/opt/igunz/source`
 
-# Launching local test client for the first time
-Requisites:
 
-* Download the server and client files.
-	- [Client files](https://github.com/open-gunz/client)
-	- [Server files](https://github.com/open-gunz/server)
-* Replace the GunZ.exe and MatchServer.exe in their respective client/server folders, you can either build them yourself as described above or download the executables [here](https://github.com/open-gunz/ogz-source/releases)
-* Change IP to `127.0.0.1` in config file --> `C:\Users\[username]\Documents\Open GunZ\config.xml`.
-* In the server folder, make sure `server.ini` has these values:
-  - `FREELOGINIP`, `KEEPERIP`, `DBAgentIP` set to `127.0.0.1`.
-* Launch MatchServer.exe from the server folder.
-* Run GunZ.exe from client folder (DO NOT USE Launcher.exe as it will downgrade to what is placed on the website for patching).
-* You can also run GunZ.exe on Linux using Wine. Currently everything seems to work, but text rendering is broken and text is unreadable.
-* Register a test account within the client and login.
+Para compilar, ejecuta `build-linux.sh` en la carpeta del código fuente.
 
-# Contact
-Feel free to post any issue in the issues section.  
-You can also reach us on our discord via [this](https://discord.gg/CWjzsu5) link.
+Si usas Windows Subsystem for Linux (WSL) y el código fuente está en algún lugar dentro de `/mnt/c`, durante la compilación podrían aparecer mensajes indicando que faltan algunos paquetes. Si todo está bien configurado, debería compilar sin problemas. Para evitar esos mensajes por completo, compila desde algún directorio dentro de WSL, por ejemplo: `/opt/igunz/source`.
 
-# Credits
+# Iniciar el cliente de prueba local por primera vez
+
+Requisitos:
+
+* Descarga los archivos del servidor y del cliente:
+* [Archivos del cliente](https://github.com/open-gunz/client)
+* [Archivos del servidor](https://github.com/open-gunz/server)
+
+
+* Reemplaza `GunZ.exe` y `MatchServer.exe` en sus respectivas carpetas de cliente/servidor; puedes compilarlos tú mismo como se describe arriba o descargar los ejecutables [aquí](https://github.com/open-gunz/ogz-source/releases).
+* Cambia la IP a `127.0.0.1` en el archivo de configuración -> `C:\Users\[usuario]\Documents\Open GunZ\config.xml`.
+* En la carpeta del servidor, asegúrate de que `server.ini` tenga estos valores:
+* `FREELOGINIP`, `KEEPERIP` y `DBAgentIP` configurados en `127.0.0.1`.
+
+
+* Inicia `MatchServer.exe` desde la carpeta del servidor.
+* Ejecuta `GunZ.exe` desde la carpeta del cliente (**NO USES** `Launcher.exe`, ya que hará *downgrade* a lo que esté subido en la web para parchar).
+* También puedes ejecutar `GunZ.exe` en Linux usando Wine. Por ahora todo parece funcionar, pero el renderizado de texto está roto y es ilegible.
+* Registra una cuenta de prueba dentro del cliente e inicia sesión.
+
+# Contacto
+
+Puedes publicar cualquier problema (*issue*) en la sección de *Issues*.
+
+También puedes contactarnos en nuestro Discord mediante [este enlace](https://discord.gg/CWjzsu5).
+
+# Créditos
+
 [Crawly](https://github.com/Asunaya) (https://github.com/Asunaya/RefinedGunz)
 
 [SuhBruh](https://github.com/suhbruh) (https://igunz.net)
 
-[Michael Steshenko](https://github.com/Michael-Steshenko) (https://igunz.net)
+[Michael Steshenko](https://github.com/Michael-Steshenko) ([https://igunz.net](https://igunz.net))
 
-ThievingSix (https://igunz.net)
+ThievingSix ([https://igunz.net](https://igunz.net))
